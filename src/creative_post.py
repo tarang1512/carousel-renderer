@@ -16,6 +16,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import os
 import sys
 import urllib.parse
 import urllib.request
@@ -25,10 +26,15 @@ from pathlib import Path
 try:
     from playwright.sync_api import sync_playwright
 except Exception as exc:
-    sys.stderr.write(f"playwright not installed: {exc}\n")
+    sys.stderr.write(
+        f"playwright is required ({exc}).\n"
+        "  pip install playwright && playwright install chromium\n"
+        "Then either let it launch its own browser, or start Chrome with\n"
+        "  --remote-debugging-port=9222\n"
+        "and point CDP_HTTP at it.\n")
     raise SystemExit(1)
 
-CDP_HTTP = "http://127.0.0.1:9222"
+CDP_HTTP = os.environ.get("CDP_HTTP", "http://127.0.0.1:9222")
 W, H = 1080, 1350
 HISTORY = Path(__file__).with_name(".style-history.json")
 

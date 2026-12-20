@@ -2,7 +2,7 @@
 
 Render social carousels from a JSON spec — 1080×1350 slides, eight editorial templates, six palettes, deterministic style rotation, and a PDF bundler for LinkedIn document posts.
 
-No design tool, no AI image generation. Plain Pillow, exact output sizes.
+No design tool and no AI image generation: each slide is HTML you can edit, rendered in Chromium at exact store sizes.
 
 ## Why
 
@@ -30,6 +30,14 @@ It also solves a specific problem: posting the same visual style twice in a row 
 
 ```bash
 pip install -r requirements.txt
+playwright install chromium        # one-time browser download
+
+# The renderer lays out each slide as HTML and screenshots it, so text
+# metrics are real CSS rather than hand-placed pixels. It connects to a
+# Chrome debug port:
+#   CDP_HTTP=http://127.0.0.1:9222   (default)
+# Start one with:  chrome --remote-debugging-port=9222
+# or let Playwright launch its own: playwright install chromium
 
 # single slide, explicit look
 python3 src/creative_post.py --style quote --palette kraft \
