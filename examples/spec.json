@@ -1,0 +1,23 @@
+{
+  "title": "47 Biopharma \u00d7 AI Deals Closed in Q3",
+  "subtitle": "Q3 2026 \u00b7 AI deal tracker",
+  "chips": [
+    "AI Dealtracker",
+    "Q3 2026"
+  ],
+  "metrics": [
+    {
+      "label": "Total Value",
+      "value": "$2.3B"
+    },
+    {
+      "label": "Deals",
+      "value": "47"
+    },
+    {
+      "label": "Median Size",
+      "value": "$49M"
+    }
+  ],
+  "note": "Example spec \u2014 replace with your own numbers."
+}
